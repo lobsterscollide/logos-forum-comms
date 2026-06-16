@@ -8,7 +8,7 @@
 //   forum address: hash("Forum") + forum_name
 //   topic address: hash("Forum") + forum_name + topic_name
 
-void ForumCommsImpl::publishPost(const std::string &forum,
+bool ForumCommsImpl::publishPost(const std::string &forum,
                                  const std::string &topic,
                                  const std::string &content,
                                  const std::string &author_id)
@@ -20,9 +20,10 @@ void ForumCommsImpl::publishPost(const std::string &forum,
     //
     // Stub: echo back locally so the UI receives the post immediately.
     postReceived(forum, topic, content, author_id);
+    return true;
 }
 
-void ForumCommsImpl::subscribeToForum(const std::string &forum)
+bool ForumCommsImpl::subscribeToForum(const std::string &forum)
 {
     // TODO:
     //   auto addr = forum_msgcodec::forumAddress(forum);
@@ -31,15 +32,17 @@ void ForumCommsImpl::subscribeToForum(const std::string &forum)
     //       postReceived(f, t, c, a);
     //   });
     (void)forum;
+    return true;
 }
 
-void ForumCommsImpl::unsubscribeFromForum(const std::string &forum)
+bool ForumCommsImpl::unsubscribeFromForum(const std::string &forum)
 {
     // TODO: logos_delivery::unsubscribe(forum_msgcodec::forumAddress(forum))
     (void)forum;
+    return true;
 }
 
-void ForumCommsImpl::subscribeTopic(const std::string &forum, const std::string &topic)
+bool ForumCommsImpl::subscribeTopic(const std::string &forum, const std::string &topic)
 {
     // TODO:
     //   auto addr = forum_msgcodec::topicAddress(forum, topic);
@@ -49,13 +52,15 @@ void ForumCommsImpl::subscribeTopic(const std::string &forum, const std::string 
     //   });
     (void)forum;
     (void)topic;
+    return true;
 }
 
-void ForumCommsImpl::unsubscribeTopic(const std::string &forum, const std::string &topic)
+bool ForumCommsImpl::unsubscribeTopic(const std::string &forum, const std::string &topic)
 {
     // TODO: logos_delivery::unsubscribe(forum_msgcodec::topicAddress(forum, topic))
     (void)forum;
     (void)topic;
+    return true;
 }
 
 std::string ForumCommsImpl::getIdentity()

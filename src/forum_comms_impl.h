@@ -13,6 +13,10 @@
 // This encoding/decoding is handled by the forum_msgcodec module.
 // Stub: publish/subscribe are structurally correct but do not yet call
 // logos-delivery. Wire the TODO sections once the SDK is available.
+//
+// Note: the logos-cpp-generator only exposes methods that return a value
+// in the cross-module IPC proxy. All methods return bool (true = accepted)
+// so they are reachable from forum_app via modules().forum_comms.
 class ForumCommsImpl : public LogosModuleContext {
 public:
     ForumCommsImpl() = default;
@@ -21,18 +25,19 @@ public:
     // Publish a post to a forum topic.
     // author_id is the sender's public key (empty in stub).
     // Posts are signed by the sender's private key in production.
-    void publishPost(const std::string &forum,
+    // Returns true if the post was accepted for delivery.
+    bool publishPost(const std::string &forum,
                      const std::string &topic,
                      const std::string &content,
                      const std::string &author_id);
 
     // Subscribe to all posts in a forum (forum-level topic address).
-    void subscribeToForum(const std::string &forum);
-    void unsubscribeFromForum(const std::string &forum);
+    bool subscribeToForum(const std::string &forum);
+    bool unsubscribeFromForum(const std::string &forum);
 
     // Subscribe to a specific topic within a forum (topic-level address).
-    void subscribeTopic(const std::string &forum, const std::string &topic);
-    void unsubscribeTopic(const std::string &forum, const std::string &topic);
+    bool subscribeTopic(const std::string &forum, const std::string &topic);
+    bool unsubscribeTopic(const std::string &forum, const std::string &topic);
 
     // Returns the local node's identity (public key) from logos-delivery.
     // Empty until the delivery layer has initialised.
