@@ -3,6 +3,7 @@
 
   inputs = {
     logos-module-builder.url = "github:logos-co/logos-module-builder";
+    forum_msgcodec.url = "github:lobsterscollide/logos-forum-msgcodec";
   };
 
   outputs = inputs@{ logos-module-builder, ... }:

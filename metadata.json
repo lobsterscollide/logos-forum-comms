@@ -6,7 +6,7 @@
   "category": "social",
   "description": "Forum communication layer — routes posts and subscriptions through logos-delivery",
   "main": "forum_comms_plugin",
-  "dependencies": [],
+  "dependencies": ["forum_msgcodec"],
   "nix": {
     "packages": {
       "build": [],

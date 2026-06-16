@@ -1,31 +1,60 @@
 #include "forum_comms_impl.h"
 
-// Stub: routes posts locally so the stack is testable in Basecamp without
-// a live logos-delivery peer. Replace the TODO sections with logos-delivery
-// SDK calls once that API is available.
+// Stub: routes posts locally so the full stack is testable in Basecamp
+// without a live logos-delivery peer. Replace TODO sections with
+// logos-delivery SDK calls once that API is available.
+//
+// Topic addressing (see forum_comms_impl.h and logos-forum-msgcodec):
+//   forum address: hash("Forum") + forum_name
+//   topic address: hash("Forum") + forum_name + topic_name
 
-void ForumCommsImpl::publishPost(const std::string &topic,
+void ForumCommsImpl::publishPost(const std::string &forum,
+                                 const std::string &topic,
                                  const std::string &content,
-                                 const std::string &sender_id)
+                                 const std::string &author_id)
 {
-    // TODO: logos_delivery::publish(topic, content, sender_id)
+    // TODO:
+    //   auto payload = forum_msgcodec::encode(forum, topic, content, author_id);
+    //   auto addr    = forum_msgcodec::topicAddress(forum, topic);
+    //   logos_delivery::publish(addr, payload);
     //
-    // Stub: echo back to local subscribers immediately so the UI works
-    // end-to-end without a network peer.
-    postReceived(topic, content, sender_id);
+    // Stub: echo back locally so the UI receives the post immediately.
+    postReceived(forum, topic, content, author_id);
 }
 
-void ForumCommsImpl::subscribeTopic(const std::string &topic)
+void ForumCommsImpl::subscribeToForum(const std::string &forum)
 {
-    // TODO: logos_delivery::subscribe(topic, [this](auto &msg) {
-    //     postReceived(msg.topic, msg.content, msg.sender_id);
-    // })
+    // TODO:
+    //   auto addr = forum_msgcodec::forumAddress(forum);
+    //   logos_delivery::subscribe(addr, [this, forum](auto &msg) {
+    //       auto [f, t, c, a] = forum_msgcodec::decode(msg.payload);
+    //       postReceived(f, t, c, a);
+    //   });
+    (void)forum;
+}
+
+void ForumCommsImpl::unsubscribeFromForum(const std::string &forum)
+{
+    // TODO: logos_delivery::unsubscribe(forum_msgcodec::forumAddress(forum))
+    (void)forum;
+}
+
+void ForumCommsImpl::subscribeTopic(const std::string &forum, const std::string &topic)
+{
+    // TODO:
+    //   auto addr = forum_msgcodec::topicAddress(forum, topic);
+    //   logos_delivery::subscribe(addr, [this](auto &msg) {
+    //       auto [f, t, c, a] = forum_msgcodec::decode(msg.payload);
+    //       postReceived(f, t, c, a);
+    //   });
+    (void)forum;
     (void)topic;
 }
 
-void ForumCommsImpl::unsubscribeTopic(const std::string &topic)
+void ForumCommsImpl::unsubscribeTopic(const std::string &forum, const std::string &topic)
 {
-    // TODO: logos_delivery::unsubscribe(topic)
+    // TODO: logos_delivery::unsubscribe(forum_msgcodec::topicAddress(forum, topic))
+    (void)forum;
     (void)topic;
 }
 
@@ -34,9 +63,8 @@ std::string ForumCommsImpl::getIdentity()
     if (!identity_.empty())
         return identity_;
 
-    // TODO: identity_ = logos_delivery::localIdentity()
-    //       identityReady(identity_)
-    //
-    // Stub: return empty until wired to logos-delivery.
+    // TODO:
+    //   identity_ = logos_delivery::localIdentity();  // returns public key
+    //   identityReady(identity_);
     return identity_;
 }
